@@ -1,44 +1,33 @@
-//toggle icon navbar
-let menuIcon = document.querySelector('#menu-icon');
-let navbar = document.querySelector('.navbar');
-
-menuIcon.onclick = () =>{
-    menuIcon.classList.toggle('bx-x');
-    navbar.classList.toggle('active');
+"use strict";
+const toggle = document.querySelector(".menu-toggle");
+const menu = document.getElementById("navigation");
+function closeMenu() {
+  if (!toggle || !menu) return;
+  menu.classList.remove("is-open");
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-label", "Ouvrir le menu");
 }
-
-//scroll sections
-let sections = document.querySelectorAll('section');
-let navLink = document.querySelectorAll('header nav a');
-
-window.onscroll = () =>{
-    sections.forEach(sec => {
-        let top = window.scrollY;
-        let offset = sec.offsetTop - 100;
-        let height = sec.offsetHeight;
-        let id = sec.getAttribute('id');
-
-        if(top >= offset && top < offset + height){
-            //active navbar links
-            navLink.forEach(links => {
-                links.classList.remove('active');
-                document.querySelector('header nav a[href*=' + id +']').classList.add('active');
-            });
-            //active sections for animation on scroll
-            sec.classList.add('show-animate');
-        }
-        //if want to use animation that repeats on scroll use this
-        else{
-            sec.classList.remove('show-animate');
-        }
-    });
-    //sticky header
-    let header = document.querySelector('header');
-
-    header.classList.toggle('sticky', window.scrollY > 100);
-
-    //remove toggle icon and navbar when click navbar links (scroll)
-    menuIcon.classList.remove('bx-x');
-    navbar.classList.remove('active');
+if (toggle && menu) {
+  toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    menu.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  });
+  menu.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+  document.addEventListener("click", event => {
+    if (!menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+  });
 }
-
+const filters = Array.from(document.querySelectorAll(".filter"));
+const cards = Array.from(document.querySelectorAll(".project-card"));
+filters.forEach(button => button.addEventListener("click", () => {
+  const category = button.dataset.filter;
+  filters.forEach(item => {
+    const selected = item === button;
+    item.classList.toggle("is-active", selected);
+    item.setAttribute("aria-pressed", String(selected));
+  });
+  cards.forEach(card => { card.hidden = category !== "all" && card.dataset.category !== category; });
+}));
