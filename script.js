@@ -31,3 +31,26 @@ filters.forEach(button => button.addEventListener("click", () => {
   });
   cards.forEach(card => { card.hidden = category !== "all" && card.dataset.category !== category; });
 }));
+
+/* Agrandissement accessible des captures authentiques */
+const proofDialog=document.getElementById("proof-dialog");
+const proofImage=document.getElementById("proof-dialog-image");
+const proofTitle=document.getElementById("proof-dialog-title");
+const proofOriginal=document.getElementById("proof-dialog-original");
+if(proofDialog&&proofImage&&proofTitle&&proofOriginal){
+  document.querySelectorAll(".project-proof").forEach(button=>button.addEventListener("click",()=>{
+    const src=button.dataset.proof;
+    const title=button.dataset.title;
+    if(!src || !title) return;
+    proofImage.src=src;
+    proofImage.alt="Captures d’écran réelles : "+title;
+    proofTitle.textContent=title+" — preuves visuelles";
+    proofOriginal.href=src;
+    if(typeof proofDialog.showModal==="function") proofDialog.showModal();
+    else window.open(src,"_blank","noopener,noreferrer");
+  }));
+  const closeButton=proofDialog.querySelector(".proof-dialog-close");
+  if(closeButton)closeButton.addEventListener("click",()=>proofDialog.close());
+  proofDialog.addEventListener("click",event=>{if(event.target===proofDialog)proofDialog.close()});
+  proofDialog.addEventListener("close",()=>{proofImage.removeAttribute("src")});
+}

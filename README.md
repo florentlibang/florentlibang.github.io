@@ -22,7 +22,7 @@ Ouvrir index.html avec un serveur statique local (ex. Python : python -m http.se
 Le fichier netlify.toml définit le répertoire publié et les en-têtes de sécurité. Les fichiers Express/Node historiques ne sont pas utilisés dans ce déploiement.
 
 ## Galerie / visuels
-Les compositions affichées sur les cartes sont **illustratives** ; les captures originales des clients restent à intégrer aux futures études de cas, après optimisation et validation de leurs droits de publication. Ne pas présenter ces compositions comme des captures d’écran réelles.
+Les huit galeries intégrées aux cartes regroupent **19 captures authentiques fournies par Florent** (développement, publications et Reels). Chaque planche conserve les ratios d’origine et s’ouvre en grand. Les statistiques affichées restent des instantanés sans attribution de croissance non vérifiée.
 
 ## Contact
 florentlibang@gmail.com · +237 657 143 355
@@ -32,4 +32,4 @@ florentlibang@gmail.com · +237 657 143 355
 2. Vérifier les liens externes et la navigation clavier.
 3. Vérifier que la connexion Netlify publie la racine du dépôt.
 4. Envoyer un formulaire de test et vérifier sa réception dans Netlify.
-5. Ajouter des captures réelles optimisées dans images/ lorsque disponible.
+5. Vérifier les huit planches de captures (19 captures au total), leur ouverture en grand et la netteté de la photo HD.
