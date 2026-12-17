@@ -63,6 +63,46 @@ for(const width of widths){
   if(!dialogOpen)fail("Image preview dialog did not open");
   await page.locator(".proof-dialog-close").click();
   if(await page.locator(".proof-dialog").evaluate(el=>el.open))fail("Image preview dialog did not close");
+
+  // A page can have no layout overflow yet still move sideways with an
+  // elastic touch gesture on iOS Safari. Check the actual page boundary
+  // controls in addition to the dimensions and interactions above.
+  const horizontal=await page.evaluate(()=>{
+    const htmlStyle=getComputedStyle(document.documentElement);
+    const bodyStyle=getComputedStyle(document.body);
+    return {
+      htmlX:htmlStyle.overflowX,
+      bodyX:bodyStyle.overflowX,
+      htmlOverscrollX:htmlStyle.overscrollBehaviorX,
+      bodyOverscrollX:bodyStyle.overscrollBehaviorX,
+      touchAction:bodyStyle.touchAction,
+      supportsClip:CSS.supports("overflow-x","clip")
+    };
+  });
+  const expectedOverflow=horizontal.supportsClip?"clip":"hidden";
+  if(horizontal.htmlX!==expectedOverflow||horizontal.bodyX!==expectedOverflow){
+    fail("Horizontal root clipping missing: "+JSON.stringify(horizontal));
+  }
+  if(!horizontal.touchAction.includes("pan-y")||!horizontal.touchAction.includes("pinch-zoom")){
+    fail("Vertical-only touch gesture not configured: "+horizontal.touchAction);
+  }
+  if(horizontal.htmlOverscrollX!=="none"||horizontal.bodyOverscrollX!=="none"){
+    fail("Horizontal rubber-band overscroll not disabled");
+  }
+  // Verify a horizontal wheel gesture cannot offset the document.
+  await page.mouse.move(Math.min(width-15,60),Math.min(height-15,150));
+  await page.mouse.wheel(350,0);
+  await page.waitForTimeout(100);
+  if(Math.abs(await page.evaluate(()=>window.scrollX))>1){
+    fail("Horizontal wheel gesture moved the document");
+  }
+  // No regression: the user must still be able to scroll vertically.
+  await page.evaluate(()=>window.scrollTo({top:300,behavior:"instant"}));
+  if(await page.evaluate(()=>window.scrollY)<150){
+    fail("Vertical scrolling no longer works");
+  }
+  await page.evaluate(()=>window.scrollTo({top:0,behavior:"instant"}));
+
   if(pageErrors.length)fail("JavaScript errors: "+pageErrors.join("; "));
   if([390,768,820,1024].includes(width))await page.screenshot({path:"responsive-test-shots/portfolio-"+width+".png",fullPage:true});
   console.log(JSON.stringify({width,overflow:info.scrollWidth>width+2,navCompact:info.menuVisible,projectColumns:info.projectColumns,heroColumns:info.heroColumns,contactWithinViewport:info.contact?.right<=width+2}));

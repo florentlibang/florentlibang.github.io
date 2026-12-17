@@ -198,3 +198,28 @@ h1,h2,h3,.contact-lines a,.brand,.hero-bottom,.project-meta{
   .nav{max-height:calc(100dvh - 70px)}
   .proof-dialog img{max-height:calc(100dvh - 120px)}
 }
+
+
+/*
+  iOS Safari / Android : empêcher le déplacement horizontal élastique.
+  overflow-x: clip ne crée pas de conteneur de défilement, contrairement
+  à hidden : la barre de navigation sticky continue de fonctionner.
+*/
+html,body{
+  width:100%;
+  max-width:100%;
+  overflow-x:clip;
+  overscroll-behavior-x:none;
+}
+body{
+  touch-action:pan-y pinch-zoom;
+  min-width:0;
+}
+.site-header,main,.footer{max-width:100%}
+img{
+  -webkit-user-drag:none;
+}
+/* Moteurs ne prenant pas encore en charge overflow: clip. */
+@supports not (overflow:clip){
+  html,body{overflow-x:hidden}
+}
