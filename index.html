@@ -1,313 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-
-    <!--icons design-->
-    <link rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/boxicons@latest/css/boxicons.min.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151515">
+  <meta name="description" content="Portfolio de MBENG LIBANG II Florent Cyprien. Développement web, plateformes digitales, stratégie de contenu et communication au Cameroun et à l'international.">
+  <meta property="og:title" content="Florent Cyprien — Portfolio business">
+  <meta property="og:description" content="Des produits numériques utiles, des contenus pensés pour agir et des réalisations concrètes.">
+  <meta property="og:type" content="website">
+  <title>Florent Cyprien | Développement web & communication digitale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <header class="header">
-        <a href="#" class="logo">Florent.<span class="animate" style="--i:1;"></span></a>
+  <a href="#contenu" class="skip-link">Aller au contenu</a>
+  <header class="site-header" id="haut">
+    <div class="wrap header-row">
+      <a class="brand" href="#haut" aria-label="Florent Cyprien, accueil">F<span class="brand-dot">.</span>CYPRIEN<span class="brand-sub">DIGITAL & BUSINESS</span></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="navigation" class="nav" aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#expertises">Expertises</a>
+        <a href="#projets">Réalisations</a>
+        <a href="#parcours">Parcours</a>
+        <a class="nav-cta" href="#contact">Parlons de votre projet <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
 
-        <div class="bx bx-menu" id="menu-icon"><span class="animate" style="--i:2;"></span></div>
-
-        <nav class="navbar">
-                <a href="#home" class="active">Accueil</a>
-                <a href="#about">A propos</a>
-                <a href="#education">Education</a>
-                <a href="#skills">competences</a>
-                <a href="#contact">Contact</a>
-                
-                <span class="active-nav"></span>
-                <span class="animate" style="--i:2;"></span>
-        </nav>
-    </header>
-
-    <!--Home section design-->
-    <section class="home" id="home">
-        <div class="home-content">
-            <h1>Bonjour, je suis<span> Florent LIBANG II</span></h1>
-            <div class="text-animate">
-                <h3>Développeur Full Stack</h3>
-            </div>
-            <p>Je suis un développeur passionné par la création de sites et applications. Mon objectif est de créer des expériences utilisateur exceptionnelles.</p>
-            <div class="btn-box">
-                <a href="#contact" class="btn">Contactez-moi</a>
-                <a href="#education" class="btn">Mon parcours</a>
-            </div>
-    
+  <main id="contenu">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-rule"></span> PORTFOLIO BUSINESS · YAOUNDÉ, CAMEROUN</div>
+          <p class="intro-label">Bonjour, je suis <strong>MBENG LIBANG II Florent Cyprien.</strong></p>
+          <h1 id="hero-title">Je crée des solutions <em>digitales</em> qui donnent vie à vos ambitions.</h1>
+          <p class="hero-lead">Développeur web & gestionnaire digital. J’associe conception technique, expérience utilisateur et communication pour transformer une idée en projet concret et utile.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projets">Explorer mes réalisations <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#contact">Me contacter</a>
+          </div>
+          <div class="hero-mini"><span class="hero-check">✓</span> Disponible pour des collaborations et des missions ciblées</div>
         </div>
-
-        <div class="home-sci">
-            <a href="https://web.facebook.com/profile.php?id=61560392512680"><i class="bx bxl-facebook"></i></a>
-            <a href="#"><i class="bx bxl-instagram"></i></a>
-            <a href="https://github.com/florentlibang"><i class="bx bxl-github"></i></a>
-            <a href="#"><i class="bx bxl-linkedin"></i></a>
-            <a href="https://x.com/f_libang2"><i class="bx bxl-twitter"></i></a>
+        <div class="hero-photo-area">
+          <div class="photo-accent accent-one"></div><div class="photo-accent accent-two"></div>
+          <figure class="portrait-frame">
+            <img src="images/maphoto.png" alt="Portrait de Florent Cyprien" width="620" height="760" decoding="async" fetchpriority="high">
+          </figure>
+          <div class="portrait-sticker"><span>WEB</span><strong>&</strong><span>COM’</span></div>
+          <p class="portrait-caption">CODE. STRATÉGIE. IMPACT.</p>
         </div>
-
-        <div class="home-imgHover"></div>
-
+      </div>
+      <div class="wrap hero-bottom"><span>01 / PORTFOLIO 2026</span><a href="#apropos">DÉCOUVRIR MON PARCOURS <span aria-hidden="true">↓</span></a></div>
     </section>
 
-    <!--about section design-->
-    <section class="about" id="about">
-        <h2 class="heading">A propos <span>de Moi</span></h2>
-
-        <div class="about-img">
-            <img src="images/moi.png" alt="">
-            <span class="circle-spin"></span>
+    <section class="section section-light" id="apropos">
+      <div class="wrap about-layout">
+        <div>
+          <p class="section-overline">01 / À PROPOS</p>
+          <h2>La technique au service <span class="accent-word">des résultats.</span></h2>
         </div>
-
-        <div class="about-content">
-            <h3>Developpeur full Stack!</h3>
-            <p>
-             Polyvalent et curieux, je conçois et déploie des applications web, desktop et mobiles complètes, du front-end élégant au back-end robuste. Mon approche allie esthétique, performance et sécurité pour offrir des solutions techniques scalables et centrées sur l'utilisateur.</p>
-                
-            <div class="btn-box btns">
-                <a href="about.html" class="btn">En Savoir Plus</a>
-            </div>
-
+        <div class="about-copy">
+          <p class="body-large">Je suis un professionnel du numérique basé à Yaoundé, titulaire d’une <strong>licence professionnelle en Gestion des systèmes d’information (2024)</strong> et formé en continu par la pratique.</p>
+          <p>Mon parcours réunit des expériences en systèmes et réseaux, développement de plateformes, conception de contenus et accompagnement opérationnel. Je travaille à temps plein chez <strong>AfriGreen24 depuis janvier 2026</strong>, après des missions de communication digitale menées en indépendant en 2025.</p>
+          <div class="principles">
+            <div><span>01</span><strong>Comprendre</strong><p>Identifier les besoins réels, pas seulement les demandes apparentes.</p></div>
+            <div><span>02</span><strong>Construire</strong><p>Concevoir des solutions simples à utiliser et maintenables.</p></div>
+            <div><span>03</span><strong>Améliorer</strong><p>Mesurer, apprendre, corriger et faire progresser le projet.</p></div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!--Home section design-->
-    <section class="education" id="education">
-        <h2 class="heading">Mon <span>Parcours</span></h2>
-
-        <div class="education-row">
-            <div class="education-column">
-                <h3 class="title">Education</h3>
-
-                <div class="education-box">
-                    <div class="education-content">
-                        <div class="content">
-                            <div class="year"><i class="bx bxs-calendar"></i>2023-2024</div>
-                            <h3>Licence Professionnelle - INUCASTY</h3>
-                            <p>Gestion des Systèmes d'Information</p>
-                        </div>
-                    </div>
-
-                    <div class="education-content">
-                        <div class="content">
-                            <div class="year"><i class="bx bxs-calendar"></i>2022-2023</div>
-                            <h3>Brevet de Technicien Professionnelle - INUCASTY</h3>
-                            <p>Gestion des Systèmes d'Information</p>
-                        </div>
-                    </div>
-
-                    <div class="education-content">
-                        <div class="content">
-                            <div class="year"><i class="bx bxs-calendar"></i>2020-2021</div>
-                            <h3>Baccalauréat ESG - Collège Marie Albert II</h3>
-                            <p>Gestion des Systèmes d'Information</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="education-column">
-                <h3 class="title">Expérience</h3>
-
-                <div class="education-box">
-                    <div class="education-content">
-                        <div class="content">
-                            <div class="year"><i class="bx bxs-calendar"></i>2024-2025</div>
-                            <h3>Développeur Full Stack Freelance</h3>
-                            <p>Développement des applications web, desktop(windows) et mobiles</p>
-                        </div>
-                    </div>
-
-                    <div class="education-content">
-                        <div class="content">
-                            <div class="year"><i class="bx bxs-calendar"></i>2023-2024</div>
-                            <h3>Commercial - Genius Entreprise</h3>
-                            <p>Mise en place des stratégies de Ventes en ligne</p>
-                        </div>
-                    </div>
-
-                    <div class="education-content">
-                        <div class="content">
-                            <div class="year"><i class="bx bxs-calendar"></i>2023-2024</div>
-                            <h3>Développeur Web - Ministère de la Communication Cameroun</h3>
-                            <p>Mise en place d'un portail de connexion aux différentes applications du ministère</p>
-                        </div>
-                    </div>
-
-                    <div class="education-content">
-                        <div class="content">
-                            <div class="year"><i class="bx bxs-calendar"></i>2022-2023</div>
-                            <h3>Administration réseau - UNICS PLC</h3>
-                            <p>Supervision des équipements réseau</p>
-                        </div>
-                    </div>
-
-                    <div class="education-content">
-                        <div class="content">
-                            <div class="year"><i class="bx bxs-calendar"></i>2020-2021</div>
-                            <h3>Développeur full Stack - CamCCUL</h3>
-                            <p>Mise en place d'une application desktop de gestion financière</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="section section-cream" id="expertises">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="section-overline">02 / CE QUE JE FAIS</p><h2>Mes <span class="accent-word">expertises</span></h2></div><p>Une combinaison de savoir-faire techniques, créatifs et opérationnels.</p></div>
+        <div class="expertise-grid">
+          <article class="expertise-card"><span class="expertise-number">01</span><span class="expertise-icon" aria-hidden="true">⌘</span><h3>Développement web</h3><p>Sites web, plateformes métier, intégration frontend/backend, interfaces responsive et maintenance.</p><div class="card-tags"><span>React</span><span>NestJS</span><span>MySQL</span></div></article>
+          <article class="expertise-card"><span class="expertise-number">02</span><span class="expertise-icon" aria-hidden="true">◈</span><h3>Produits & UX/UI</h3><p>Parcours utilisateurs, amélioration d’interfaces, structuration fonctionnelle et documentation.</p><div class="card-tags"><span>Responsive</span><span>UX</span><span>Git</span></div></article>
+          <article class="expertise-card"><span class="expertise-number">03</span><span class="expertise-icon" aria-hidden="true">✳</span><h3>Communication digitale</h3><p>Stratégie éditoriale, création de visuels, Reels, storytelling et gestion de communautés.</p><div class="card-tags"><span>Social media</span><span>Vidéo</span></div></article>
+          <article class="expertise-card"><span class="expertise-number">04</span><span class="expertise-icon" aria-hidden="true">↗</span><h3>Suivi opérationnel</h3><p>Animation de programmes, communication aux participants, coordination et reporting.</p><div class="card-tags"><span>Organisation</span><span>Analyse</span></div></article>
         </div>
-
+      </div>
     </section>
 
-    <!--Home section design-->
-    <section class="skills" id="skills">
-        <h2 class="heading">Mes <span>Compétences</span></h2>
-
-        <div class="skills-row">
-            <div class="skills-column">
-                <h3 class="title">Programmation</h3>
-                <div class="skills-box">
-                    <div class="skills-content">
-                        <div class="progress">
-                            <h3>HTML <span>70%</span></h3>
-                            <div class="bar"><span></span></div>
-                        </div>
-
-                        <div class="progress">
-                            <h3>CSS <span>70%</span></h3>
-                            <div class="bar"><span></span></div>
-                        </div>
-
-                        <div class="progress">
-                            <h3>PHP <span>70%</span></h3>
-                            <div class="bar"><span></span></div>
-                        </div>
-
-                        <div class="progress">
-                            <h3>JavaScript <span>50%</span></h3>
-                            <div class="bar"><span></span></div>
-                        </div>
-
-                        <div class="progress">
-                            <h3>Java <span>80%</span></h3>
-                            <div class="bar"><span></span></div>
-                        </div>
-
-                        <div class="progress">
-                            <h3>Flutter(Dart) <span>70%</span></h3>
-                            <div class="bar"><span></span></div>
-                        </div>
-                        </div>
-                    </div>
-                </div>
-
-            <div class="skills-column">
-                <h3 class="title">Compétences professionnelles</h3>
-                <div class="skills-box">
-                    <div class="skills-content">
-                        <div class="progress">
-                            <h3>Web design <span>70%</span></h3>
-                            <div class="bar"><span></span></div>
-                        </div>
-
-                        <div class="progress">
-                            <h3>Développement mobile <span>70%</span></h3>
-                            <div class="bar"><span></span></div>
-                        </div>
-
-                        <div class="progress">
-                            <h3>Graphic Design <span>70%</span></h3>
-                            <div class="bar"><span></span></div>
-                        </div>
-
-                        <div class="progress">
-                            <h3>Développement Desktop <span>80%</span></h3>
-                            <div class="bar"><span></span></div>
-                        </div>
-
-                        <div class="progress">
-                            <h3>Marketing Digital <span>80%</span></h3>
-                            <div class="bar"><span></span></div>
-                        </div>
-
-                        <div class="progress">
-                            <h3>Administration Réseau et Systèmes <span>75%</span></h3>
-                            <div class="bar"><span></span></div>
-                        </div>
-
-                        <div class="progress">
-                            <h3>Travail en Equipe <span>90%</span></h3>
-                            <div class="bar"><span></span></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="section spotlight" id="afrigreen24">
+      <div class="wrap">
+        <p class="section-overline section-overline-light">03 / EXPÉRIENCE PRINCIPALE</p>
+        <div class="spotlight-grid">
+          <div class="spotlight-copy">
+            <p class="small-cap">DEPUIS JANVIER 2026 · TEMPS PLEIN</p>
+            <h2>AfriGreen24 <span>/ GreenIN24</span></h2>
+            <h3>Web and Operational Manager</h3>
+            <p>Au sein d’un écosystème dédié aux initiatives vertes, j’interviens à la croisée du développement technique, de la communication et des opérations communautaires.</p>
+            <ul class="feature-list">
+              <li>Développement et maintenance d’interfaces React/Vite et de services NestJS, TypeORM et MySQL.</li>
+              <li>Travail sur les profils, publications, interactions, notifications et parcours utilisateurs.</li>
+              <li>Préparation de contenus, campagnes d’information et messages aux entrepreneurs, mentors et membres.</li>
+              <li>Contribution au suivi opérationnel du <em>Financing Readiness Program</em>.</li>
+            </ul>
+            <a class="text-link light-link" href="https://afrigreen24.com" target="_blank" rel="noopener noreferrer">Découvrir la plateforme <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="impact-panel">
+            <p class="impact-label">PORTÉE DU FINANCING READINESS PROGRAM</p>
+            <div class="impact-stat"><strong>176<span>+</span></strong><p>PME, ONG et entrepreneurs accompagnés chaque mois</p></div>
+            <div class="impact-line"></div>
+            <div class="impact-stat"><strong>47</strong><p>pays représentés dans le programme</p></div>
+            <div class="impact-line"></div>
+            <p class="impact-note">Données communiquées pour deux mois de programme. Résultats collectifs d’AfriGreen24, et non résultats attribués individuellement.</p>
+          </div>
         </div>
-    </section>    
+      </div>
+    </section>
 
-    <!--Contact section design-->
-    <section class="contact" id="contact">
-        <h2 class="heading">Contactez-<span>Moi!</span></h2>
+    <section class="section section-light" id="projets">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="section-overline">04 / MES RÉALISATIONS</p><h2>Des idées devenues <span class="accent-word">concrètes.</span></h2></div><p>Quelques plateformes et collaborations représentatives de mon travail.</p></div>
+        <div class="filters" role="group" aria-label="Filtrer les réalisations">
+          <button class="filter is-active" data-filter="all" aria-pressed="true">Tous les projets</button>
+          <button class="filter" data-filter="web" aria-pressed="false">Développement</button>
+          <button class="filter" data-filter="com" aria-pressed="false">Communication</button>
+        </div>
+        <div class="project-grid">
+          <article class="project-card" data-category="web">
+            <div class="project-art art-green"><div class="mini-browser"><div class="browser-dots">● ● ●</div><div class="browser-inner"><span>AFRIGREEN24 / GREENIN24</span><strong>L’avenir vert se construit ensemble.</strong><small>Plateforme collaborative pour projets à impact</small></div></div></div>
+            <div class="project-card-body"><div class="project-meta"><span>PLATEFORME WEB</span><span>2026</span></div><h3>AfriGreen24 / GreenIN24</h3><p>Développement, amélioration de parcours et communication d’un écosystème d’entrepreneurs verts.</p><a href="https://afrigreen24.com" target="_blank" rel="noopener noreferrer" class="text-link">Voir le site <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="project-card" data-category="web">
+            <div class="project-art art-immo"><div class="mini-browser"><div class="browser-dots">● ● ●</div><div class="browser-inner"><span>YEBYIMMO</span><strong>Louez ou gérez votre bien en toute confiance.</strong><small>Immobilier · Cameroun</small></div></div></div>
+            <div class="project-card-body"><div class="project-meta"><span>PROJET LOGICIEL</span><span>2026</span></div><h3>Yebyimmo</h3><p>Plateforme immobilière : développement frontend/backend, documentation et parcours bailleur/locataire.</p><a href="https://yebybusiness.com" target="_blank" rel="noopener noreferrer" class="text-link">Voir le site <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="project-card" data-category="web">
+            <div class="project-art art-sante"><div class="mini-browser"><div class="browser-dots">● ● ●</div><div class="browser-inner"><span>TRAIT D’UNION SANTÉ</span><strong>Des soins en santé mentale à votre rythme.</strong><small>Site de présentation · Suisse</small></div></div></div>
+            <div class="project-card-body"><div class="project-meta"><span>SITE VITRINE</span><span>2026</span></div><h3>Trait d’union Santé</h3><p>Présentation des services, approche de soins, expérience mobile et parcours de prise de contact.</p><a href="https://traitdunion-sante.ch" target="_blank" rel="noopener noreferrer" class="text-link">Voir le site <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="project-card" data-category="com">
+            <div class="project-art art-hotel"><div class="brand-poster"><span>CONGRESS HOTEL</span><strong>Des expériences qui rapprochent.</strong><small>Restauration · Séjours · Événements</small></div></div>
+            <div class="project-card-body"><div class="project-meta"><span>COMMUNICATION DIGITALE</span><span>MISSION 2025</span></div><h3>Congress Hotel</h3><p>Concepts de contenus, Reels, visuels promotionnels et communication autour des expériences hôtelières.</p><span class="project-footnote">Créations et publications à présenter en galerie.</span></div>
+          </article>
+          <article class="project-card" data-category="com">
+            <div class="project-art art-kremlin"><div class="brand-poster"><span>HÔTEL LE KREMLIN</span><strong>Le séjour commence avant l’arrivée.</strong><small>Hébergement · Restaurant · Événements</small></div></div>
+            <div class="project-card-body"><div class="project-meta"><span>COMMUNITY MANAGEMENT</span><span>MISSION 2025</span></div><h3>Hôtel Le Kremlin</h3><p>Campagnes Facebook/Instagram, vidéos, création de contenus et analyse des interactions.</p><span class="project-footnote">Aucune progression chiffrée non vérifiée n’est revendiquée.</span></div>
+          </article>
+          <article class="project-card" data-category="com">
+            <div class="project-art art-iforpa"><div class="brand-poster"><span>IFORPA</span><strong>Apprendre aujourd’hui. Réussir demain.</strong><small>Formation professionnelle · Kribi</small></div></div>
+            <div class="project-card-body"><div class="project-meta"><span>ÉDUCATION & CONTENU</span><span>MISSION 2025</span></div><h3>IFORPA</h3><p>Flyers de formations, campagnes d’inscription, vidéos et valorisation des travaux pratiques.</p><span class="project-footnote">Institut de Formation Professionnelle l’Ardoise de l’Océan.</span></div>
+          </article>
+          <article class="project-card" data-category="com">
+            <div class="project-art art-paquebot"><div class="brand-poster"><span>HÔTEL LE PAQUEBOT</span><strong>Une escale à Kribi qui donne envie de revenir.</strong><small>Hospitalité · Contenus vidéo</small></div></div>
+            <div class="project-card-body"><div class="project-meta"><span>CRÉATION DIGITALE</span><span>MISSION 2025</span></div><h3>Hôtel Le Paquebot</h3><p>Communication visuelle et formats courts pour présenter les services, les espaces et l’expérience client.</p></div>
+          </article>
+          <article class="project-card" data-category="com">
+            <div class="project-art art-africa"><div class="brand-poster"><span>AFRICA HOSPITALITY</span><strong>Valoriser les métiers et le potentiel hôtelier africain.</strong><small>Conseil · Formation · Éditorial</small></div></div>
+            <div class="project-card-body"><div class="project-meta"><span>CONTENUS ÉDITORIAUX</span><span>COLLABORATION</span></div><h3>Africa Hospitality</h3><p>Supports pédagogiques, visuels de formation et contenus autour de l’excellence hôtelière.</p></div>
+          </article>
+        </div>
+        <p class="gallery-note"><strong>Note sur les visuels :</strong> les vignettes ci-dessus sont des compositions illustratives. Elles ne remplacent pas les captures d’écran ni les statistiques originales des projets.</p>
+      </div>
+    </section>
 
-        <form name="contact" method="POST" netlify>
-            <div class="input-box">
-                <div class="input-field">
-                    <input type="text" name="nom" placeholder="Entrez votre nom" required>
-                    <span class="focus"></span>
-                </div>
+    <section class="section section-cream" id="parcours">
+      <div class="wrap journey-grid">
+        <div><p class="section-overline">05 / MON PARCOURS</p><h2>Apprendre. <span class="accent-word">Appliquer.</span> Progresser.</h2><p class="journey-lead">Une progression construite entre formation académique, stages techniques, missions indépendantes et responsabilités opérationnelles.</p>
+          <div class="skill-cloud"><span>React</span><span>Vite</span><span>NestJS</span><span>TypeScript</span><span>MySQL</span><span>Flutter / Dart</span><span>Git / GitHub</span><span>Communication digitale</span><span>Montage vidéo</span></div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item"><time>2026 — présent</time><h3>AfriGreen24 / GreenIN24</h3><p>Web and Operational Manager · unique emploi à temps plein en 2026.</p></div>
+          <div class="timeline-item"><time>2025</time><h3>Communication digitale indépendante</h3><p>Missions pour l’hôtellerie, la formation et des acteurs de services.</p></div>
+          <div class="timeline-item"><time>2024</time><h3>Licence professionnelle en Gestion des systèmes d’information</h3><p>Diplôme obtenu en 2024. Stage professionnel en systèmes et réseaux au ministère de la Communication du Cameroun.</p></div>
+          <div class="timeline-item"><time>2023</time><h3>UNICS PLC</h3><p>Stage académique · administration systèmes et réseaux junior.</p></div>
+          <div class="timeline-item"><time>2022</time><h3>CamCCUL, bureau de liaison</h3><p>Stage académique · développement logiciel.</p></div>
+        </div>
+      </div>
+    </section>
 
-                <div class="input-field">
-                    <input type="text" name="email" placeholder="Entrez votre email" required>
-                    <span class="focus"></span>
-                </div>
-            </div>
-
-            <div class="input-box">
-                <div class="input-field">
-                    <input type="number" name="numero" placeholder="Entrez votre numéro de téléphone" required>
-                    <span class="focus"></span>
-                </div>
-
-                <div class="input-field">
-                    <input type="text" name="objet" placeholder="objet de l'email" required>
-                    <span class="focus"></span>
-                </div>
-            </div>
-
-            <div class="textarea-field">
-                <textarea name="message" id="" cols="30" rows="10" placeholder="Votre message"></textarea>
-                <span class="focus"></span>
-            </div>
-
-            <div class="btn-box btns">
-                <button type="submit" class="btn" data-sitekey="reCAPTCHA_site_key" 
-                data-callback='onSubmit' 
-                data-action='submit'>Soumettre</button>
-            </div>
+    <section class="section contact-section" id="contact">
+      <div class="wrap contact-layout">
+        <div>
+          <p class="section-overline section-overline-light">06 / CONTACT</p>
+          <h2>Un projet en tête ? <em>Construisons la suite.</em></h2>
+          <p>Site web, solution métier, communication digitale ou projet à structurer : décrivez-moi votre besoin et votre objectif.</p>
+          <div class="contact-lines"><a href="mailto:florentlibang@gmail.com">florentlibang@gmail.com <span aria-hidden="true">↗</span></a><a href="https://wa.me/237657143355" target="_blank" rel="noopener noreferrer">WhatsApp · +237 657 143 355 <span aria-hidden="true">↗</span></a><a href="https://github.com/florentlibang" target="_blank" rel="noopener noreferrer">GitHub · florentlibang <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/merci.html">
+          <input type="hidden" name="form-name" value="contact">
+          <p class="hidden-field"><label>Ne pas remplir : <input name="bot-field"></label></p>
+          <label for="contact-name">Votre nom *</label><input id="contact-name" type="text" name="nom" required autocomplete="name" maxlength="100">
+          <label for="contact-email">Votre adresse e-mail *</label><input id="contact-email" type="email" name="email" required autocomplete="email" maxlength="150">
+          <label for="contact-subject">Votre besoin</label><select id="contact-subject" name="besoin"><option value="site-web">Site web ou plateforme</option><option value="communication">Communication digitale</option><option value="conseil">Conseil / collaboration</option><option value="autre">Autre</option></select>
+          <label for="contact-message">Parlez-moi de votre projet *</label><textarea id="contact-message" name="message" required minlength="10" maxlength="3000" rows="5" placeholder="Quel est votre objectif ? Qu'aimeriez-vous améliorer ?"></textarea>
+          <button class="button button-primary form-button" type="submit">Envoyer mon message <span aria-hidden="true">↗</span></button>
+          <p class="form-small">Les informations transmises servent uniquement à répondre à votre demande. Le formulaire est traité par Netlify.</p>
         </form>
+      </div>
     </section>
-
-    <!--footer design-->
-    <footer class="footer">
-        <div class="footer-text">
-            <p>Copyright &copy; 2025 by FlorentLibang | All Rights Reserved</p>
-        </div>
-
-        <div class="footer-iconTop">
-            <a href="#"><i class="bx bx-up-arrow-alt"></i></a>
-        </div>
-    </footer>
-
-    
-    <script src="script.js"></script>
-    <script src="https://www.google.com/recaptcha/api.js"></script>
-    <script>
-        function onSubmit(token) {
-          document.getElementById("contact").submit();
-        }
-      </script>
+  </main>
+  <footer class="footer"><div class="wrap footer-row"><span>© 2026 MBENG LIBANG II Florent Cyprien</span><span>Développement · Stratégie · Créativité</span><a href="#haut">Retour en haut ↑</a></div></footer>
 </body>
 </html>
