@@ -54,3 +54,13 @@ if(proofDialog&&proofImage&&proofTitle&&proofOriginal){
   proofDialog.addEventListener("click",event=>{if(event.target===proofDialog)proofDialog.close()});
   proofDialog.addEventListener("close",()=>{proofImage.removeAttribute("src")});
 }
+
+/* Corriger l'état du menu lorsque la tablette tourne en paysage ou
+   lorsque l'utilisateur repasse en largeur ordinateur. */
+const desktopNav = window.matchMedia("(min-width: 1101px)");
+function synchronizeNavigation(){ if(desktopNav.matches) closeMenu(); }
+if(typeof desktopNav.addEventListener==="function"){
+  desktopNav.addEventListener("change",synchronizeNavigation);
+}else if(typeof desktopNav.addListener==="function"){
+  desktopNav.addListener(synchronizeNavigation);
+}

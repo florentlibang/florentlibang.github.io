@@ -1,0 +1,200 @@
+/*
+  Correctifs responsive 2026.
+  Chargé APRÈS style.css pour éviter les collisions avec les anciennes règles
+  @media. Aucune capture ou photo n'est déformée.
+*/
+
+/* Règles générales pour les enfants de grilles et les médias */
+:root{--mobile-gutter:20px}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video{max-width:100%}
+.hero-grid > *, .about-layout > *, .spotlight-grid > *,
+.journey-grid > *, .contact-layout > *, .project-grid > *,
+.expertise-grid > *{min-width:0;max-width:100%}
+h1,h2,h3,.contact-lines a,.brand,.hero-bottom,.project-meta{
+  overflow-wrap:break-word;
+}
+.hero-photo-area{width:100%;max-width:440px;min-width:0}
+.portrait-frame{
+  width:100%;height:auto;min-height:0;aspect-ratio:4 / 5;
+  margin:0;overflow:hidden
+}
+.portrait-frame img{
+  width:100%;height:100%;object-fit:cover;
+  object-position:center 34%;
+}
+.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project-card{min-width:0}
+.project-art{width:100%;height:auto;min-height:0;aspect-ratio:4 / 3}
+.project-proof{width:100%;height:100%;display:block}
+.project-proof img{width:100%;height:100%;object-fit:contain}
+.project-meta{flex-wrap:wrap;row-gap:4px}
+.proof-dialog{
+  box-sizing:border-box;
+  width:min(1100px,calc(100vw - 24px));max-width:calc(100vw - 24px);
+  max-height:calc(100dvh - 24px);margin:auto;overflow:auto;
+}
+.proof-dialog-inner{
+  max-height:calc(100dvh - 24px);
+  min-width:0;overflow:auto;
+}
+.proof-dialog img{
+  display:block;max-width:100%;height:auto;
+  max-height:calc(100dvh - 155px);object-fit:contain
+}
+.proof-dialog-top{flex-wrap:wrap}
+.proof-dialog-title{min-width:0}
+.contact-lines a{min-width:0}
+.contact-form input,.contact-form textarea,.contact-form select{min-width:0;max-width:100%}
+.filters .filter{min-height:44px}
+
+/* Tablette paysage et petits ordinateurs : activer le menu compact
+   AVANT que les liens de navigation entrent en collision. */
+@media(max-width:1100px){
+  .header-row{min-height:74px;gap:16px}
+  .brand{flex:0 1 auto;font-size:19px;white-space:normal}
+  .brand-sub{font-size:8px;letter-spacing:1px}
+  .menu-toggle{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    flex:0 0 46px;width:46px;height:46px;padding:9px;
+    border:1px solid #665e50;border-radius:4px;background:#242424;
+    color:#fff;z-index:202
+  }
+  .menu-toggle span{width:23px;height:2px;margin:3px 0;background:currentColor}
+  .nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    width:100%;max-height:calc(100dvh - 74px);overflow-y:auto;
+    flex-direction:column;align-items:stretch;gap:0;
+    padding:12px max(20px,calc((100vw - var(--max))/2)) 22px;
+    background:#1b1b1b;border-bottom:1px solid #39332a;
+    box-shadow:0 12px 25px #0005;z-index:201
+  }
+  .nav.is-open{display:flex}
+  .nav a{display:block;min-height:46px;padding:12px 10px;margin:0}
+  .nav a:not(.nav-cta){border-bottom:1px solid #333}
+  .nav .nav-cta{margin-top:12px;text-align:center}
+  .hero{padding-top:70px}
+  .hero-grid{gap:34px;min-height:0}
+  .hero-grid > *{min-width:0}
+  .hero-photo-area{max-width:390px}
+  .section{padding-top:84px;padding-bottom:84px}
+  .expertise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-layout,.journey-grid{gap:48px}
+}
+
+/* Tablette portrait : éviter les colonnes écrasées et la superposition
+   du bloc statistiques / des cartes. */
+@media(max-width:980px){
+  html{scroll-padding-top:82px}
+  .wrap{width:min(var(--max),calc(100% - 40px))}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:42px}
+  .hero-copy{max-width:740px}
+  .hero-grid h1{max-width:760px;font-size:clamp(39px,5.6vw,60px)}
+  .hero-photo-area{width:min(100%,410px);justify-self:center}
+  .about-layout,.spotlight-grid,.journey-grid,.contact-layout{
+    grid-template-columns:minmax(0,1fr);gap:34px
+  }
+  .section-heading{display:block}
+  .section-heading > p{max-width:650px}
+  .impact-panel{width:100%;max-width:650px}
+  .spotlight h2 span{white-space:normal}
+  .footer-row{flex-wrap:wrap}
+  .contact-form{max-width:680px;width:100%}
+}
+@media(min-width:701px) and (max-width:980px){
+  .project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .project-art{aspect-ratio:4 / 3}
+  .expertise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Téléphones et petites tablettes */
+@media(max-width:700px){
+  :root{--mobile-gutter:16px}
+  html{scroll-padding-top:74px}
+  .wrap{width:calc(100% - 32px)}
+  .header-row{min-height:70px;gap:10px}
+  .brand{font-size:18px;letter-spacing:-.6px;white-space:nowrap}
+  .brand-sub{display:none}
+  .menu-toggle{width:44px;height:44px;flex-basis:44px}
+  .nav{max-height:calc(100dvh - 70px);padding:12px 16px 18px}
+  .hero{padding:44px 0 20px}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:36px}
+  .hero-grid h1{
+    font-size:clamp(32px,8.3vw,44px);
+    line-height:1.17;letter-spacing:-1.15px;
+    overflow-wrap:normal
+  }
+  .eyebrow{font-size:10px;letter-spacing:1.25px;gap:9px;line-height:1.5}
+  .eyebrow-rule{width:22px;flex:0 0 22px}
+  .intro-label{margin:24px 0 13px;font-size:13px}
+  .hero-lead{font-size:15px;line-height:1.75;margin:22px 0 26px}
+  .hero-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .hero-actions .button{width:100%;min-height:48px}
+  .hero-mini{margin-top:22px;font-size:12px}
+  .hero-photo-area{max-width:min(100%,380px)}
+  .portrait-frame{height:auto;min-height:0;aspect-ratio:4 / 5}
+  .hero-bottom{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 20px}
+  .hero-bottom span,.hero-bottom a{line-height:1.5}
+  .section{padding:60px 0}
+  h2{font-size:clamp(29px,7.2vw,39px);letter-spacing:-1px}
+  .about-layout,.spotlight-grid,.journey-grid,.contact-layout{gap:28px}
+  .body-large{font-size:17px;line-height:1.65}
+  .principles{grid-template-columns:minmax(0,1fr);gap:17px}
+  .principles > div{min-width:0}
+  .principles div p{font-size:13px}
+  .section-heading{margin-bottom:24px}
+  .section-heading > p{font-size:13px}
+  .expertise-grid,.project-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+  .expertise-card{min-height:0;padding:22px}
+  .expertise-card h3{margin-top:10px;font-size:20px}
+  .card-tags{padding-top:20px}
+  .spotlight h2{font-size:clamp(29px,7.4vw,42px);line-height:1.13}
+  .spotlight h2 span{display:block;font-size:.55em;margin-top:7px}
+  .spotlight-copy > p:not(.small-cap){font-size:15px;line-height:1.75}
+  .feature-list li{font-size:14px}
+  .impact-panel{padding:24px;width:100%}
+  .impact-stat strong{font-size:clamp(52px,14vw,68px)}
+  .impact-stat p{max-width:none}
+  .filters{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;overflow:visible
+  }
+  .filters .filter{padding:10px 8px;font-size:12px;white-space:normal}
+  .filters .filter:first-child{grid-column:1 / -1}
+  .project-art{width:100%;height:auto;aspect-ratio:4 / 3}
+  .project-proof{padding:10px}
+  .proof-cta{right:12px;bottom:12px;padding:7px 10px}
+  .project-card-body{padding:21px}
+  .project-card h3{font-size:20px}
+  .project-meta{font-size:10px;line-height:1.5}
+  .skill-cloud{gap:7px;margin-top:24px}
+  .skill-cloud span{font-size:11px}
+  .timeline{padding-left:22px}
+  .timeline-item::before{left:-29px}
+  .contact-lines a{font-size:13px;gap:8px}
+  .contact-form{padding:20px;width:100%}
+  .contact-form input,.contact-form textarea,.contact-form select{
+    width:100%;max-width:100%;font-size:16px
+  }
+  .footer-row{display:flex;flex-direction:column;justify-content:center;gap:9px;text-align:center}
+  .proof-dialog{width:calc(100vw - 16px);max-width:calc(100vw - 16px)}
+  .proof-dialog-inner{padding:10px;gap:9px}
+  .proof-dialog-top strong{font-size:13px;line-height:1.4}
+  .proof-dialog-close{padding:8px 10px;min-height:42px}
+  .proof-dialog img{max-height:calc(100dvh - 165px)}
+  .proof-dialog-link{font-size:12px}
+}
+@media(max-width:380px){
+  .wrap{width:calc(100% - 28px)}
+  .brand{font-size:16px}
+  .hero-grid h1{font-size:clamp(30px,8.4vw,33px);letter-spacing:-.8px}
+  .eyebrow{font-size:9px}
+  .section{padding:54px 0}
+  .project-art{aspect-ratio:1.3}
+  .section-overline,.small-cap{letter-spacing:1.6px}
+  .footer-row{font-size:11px}
+}
+@media(orientation:landscape) and (max-height:480px){
+  .nav{max-height:calc(100dvh - 70px)}
+  .proof-dialog img{max-height:calc(100dvh - 120px)}
+}
