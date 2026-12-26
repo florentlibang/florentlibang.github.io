@@ -84,7 +84,7 @@ h2{font-size:clamp(31px,3.5vw,49px);margin:0 0 22px}
 .spotlight-copy>p:not(.small-cap){color:#ccd7ca;font-size:16px;line-height:1.85;max-width:630px}
 .feature-list{padding:0;list-style:none;margin:20px 0 30px}
 .feature-list li{position:relative;padding:0 0 14px 22px;color:#e2e8dd;font-size:14px}
-.feature-list li::before{content:"↗";position:absolute;left:0;top:0;color:var(--gold)}
+
 .text-link{font-weight:800;font-size:13px;color:#956709;display:inline-flex;align-items:center;gap:14px}
 .text-link:hover{text-decoration:underline;text-underline-offset:4px}
 .light-link{color:var(--gold)}
