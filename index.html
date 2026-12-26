@@ -15,6 +15,60 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="responsive.css">
   <script src="script.js" defer></script>
+<style>
+:root{--gold:#ff792e}
+#story{background:#0b0b0c;color:white;--accent:#ff792e}
+#story.play{height:480svh}
+.stage{position:sticky;top:var(--nav,82px);height:calc(100svh - var(--nav,82px));min-height:410px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at center,#302720,transparent 66%),#0b0b0c}
+.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:10% 100%}
+.storybar{position:absolute;top:4%;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center;font:600 11px monospace;letter-spacing:.12em;z-index:3}
+.storybar.bottom{top:auto;bottom:4%}
+.bottom a{color:white;font:600 clamp(13px,1.3vw,18px) Arial;letter-spacing:0;padding:10px 0;border-bottom:1px solid var(--accent)}
+#chapter,#cue,#story b,#story h2 span,.orbit span{color:var(--accent)}
+#track{position:absolute;bottom:0;width:100%;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.frame{position:absolute;inset:10% 0 13%;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;perspective:1100px}
+.frame[hidden]{display:none}
+#story h1,#story h2{max-width:none;line-height:1;margin:0;letter-spacing:-.055em;font-weight:800}
+#story h1{position:absolute;bottom:14%;font-size:min(11vw,16svh);white-space:nowrap;text-shadow:0 4px 32px #0009}
+#story h1 span{display:inline-block}
+#portrait{width:auto;height:100%;max-width:96%;object-fit:cover;object-position:50% 25%;filter:grayscale(1);mask-image:linear-gradient(black 52%,transparent 98%),linear-gradient(90deg,transparent,black 18% 82%,transparent);mask-composite:intersect}
+#story p{font-size:clamp(13px,1.65vw,24px);line-height:1.4;margin:0 4%;color:#eee}
+.identity p{position:absolute;bottom:1%}
+#story h2{font-size:min(7vw,8svh)}
+.laptop{width:min(67vw,74svh);aspect-ratio:1.7;position:relative;perspective:900px}
+.lid{position:absolute;inset:0;border:6px solid #252527;outline:1px solid #aaa;background:#131417;border-radius:12px;overflow:hidden;transform-origin:bottom}
+.lid img{position:absolute;width:100%;height:100%;left:0;top:0;object-fit:cover;object-position:top}
+.lid code{display:block;text-align:left;color:#ffa165;font-size:min(3vw,3svh);padding:7%;line-height:1.45}
+.laptop:after{content:"";position:absolute;bottom:-3%;left:-9%;width:118%;height:4%;background:linear-gradient(#eee,#777);border-radius:0 0 40% 40%}
+.gallery{height:60%;display:grid;place-items:center;grid-template:100% / 100%;width:100%;perspective:900px}
+.gallery img{grid-area:1/1;width:min(36vw,48svh);border-radius:8px;box-shadow:0 15px 34px #0008}
+.gallery img:nth-child(2){width:auto;height:100%;max-width:42vw;object-fit:contain;border:5px solid #171719;outline:1px solid #999;border-radius:20px;z-index:1;background:black}
+.orbit{width:min(67vw,45svh);aspect-ratio:1;border:1px solid #ffffff38;border-radius:50%;position:relative;display:grid;place-items:center}
+.orbit strong{font:800 min(14vw,10svh) Arial;letter-spacing:-.08em}
+.orbit i{position:absolute;left:50%;top:50%;font:600 clamp(11px,1.5vw,20px) monospace;color:#fff;background:#171616;padding:5px}
+.finish>div{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#story .button{cursor:pointer;font-size:15px}
+#cv{background:transparent;color:white;border:1px solid #999}
+@media(max-width:650px){
+ #story h1{font-size:18vw;line-height:.9;white-space:normal;bottom:17%}
+ #story h1 span{display:block}
+ #story h2{font-size:10vw}
+ #portrait{max-width:100%;height:88%;align-self:center;margin-bottom:auto}
+ .laptop{width:82vw}
+ .gallery img:not(:nth-child(2)){width:45vw}
+ .storybar{font-size:10px}
+}
+@media(max-height:510px){.stage{min-height:320px}#story h1{font-size:12svh;white-space:nowrap}#story h1 span{display:inline-block}.identity p{bottom:-4%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{transition:none!important}}
+@media print{
+ body.cv main>section:not(#apropos):not(#parcours),body.cv [data-print],body.cv header,body.cv footer,body.cv dialog,body.cv .skip-link{display:none!important}
+ body.cv .section{padding:10px;background:white}
+ body.cv .timeline-item{padding:8px;break-inside:avoid}
+ body.cv h2{font-size:22px}
+ body.cv p{font-size:12px}
+ body.cv main:before{content:"MBENG LIBANG II Florent Cyprien · Développement web et communication · florentlibang@gmail.com";display:block;font-weight:bold}
+}
+</style>
 </head>
 <body>
   <a href="#contenu" class="skip-link">Aller au contenu</a>
@@ -35,28 +89,48 @@
   </header>
 
   <main id="contenu">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-rule"></span> PORTFOLIO BUSINESS · YAOUNDÉ, CAMEROUN</div>
-          <p class="intro-label">Bonjour, je suis <strong>MBENG LIBANG II Florent Cyprien.</strong></p>
-          <h1 id="hero-title">Je crée des solutions <em>digitales</em> qui donnent vie à vos ambitions.</h1>
-          <p class="hero-lead">Développeur web & gestionnaire digital. J’associe conception technique, expérience utilisateur et communication pour transformer une idée en projet concret et utile.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#projets">Explorer mes réalisations <span aria-hidden="true">↗</span></a>
-            <a class="button button-outline" href="#contact">Me contacter</a>
-          </div>
-          <div class="hero-mini">Disponible pour des collaborations et des missions ciblées</div>
-        </div>
-        <div class="hero-photo-area">
-          <figure class="portrait-frame">
-            <img src="images/portfolio-proofs/florent-cyprien-portrait-hd.webp" alt="Portrait de Florent Cyprien" width="620" height="760" decoding="async" fetchpriority="high">
-          </figure>
-        </div>
-      </div>
-      <div class="wrap hero-bottom"><span>01 / PORTFOLIO 2026</span><a href="#apropos">DÉCOUVRIR MON PARCOURS <span aria-hidden="true">↓</span></a></div>
-    </section>
-
+<section id="story" aria-label="Du code à la création">
+ <div class="stage">
+  <div class="storybar"><span>YAOUNDÉ · CM</span><span id="chapter">01 / 05</span></div>
+  <div class="frame identity">
+   <img id="portrait" src="images/portfolio-proofs/florent-cyprien-portrait-hd.webp" width="1254" height="1254" alt="Florent Cyprien Mbeng Libang II" fetchpriority="high">
+   <h1><span>Florent</span> <span>Libang II</span></h1>
+   <p>Développeur web &amp; mobile <b>×</b> Stratège digital</p>
+  </div>
+  <div class="frame dev" hidden>
+   <h2>Du code<span> à l’écran.</span></h2>
+   <div class="laptop">
+    <div class="lid">
+     <code>class Projet {<br> &nbsp; constructor(nom) {<br> &nbsp; &nbsp; this.nom = nom<br> &nbsp; }<br>}</code>
+     <img src="images/portfolio-proofs/afrigreen24.webp" alt="AfriGreen24">
+     <img src="images/portfolio-proofs/trait-dunion-sante.webp" alt="Trait d’union Santé">
+    </div>
+   </div>
+   <p>AfriGreen24 <b>/</b> Trait d’union Santé</p>
+  </div>
+  <div class="frame creative" hidden>
+   <h2>Des marques<span> en images.</span></h2>
+   <div class="gallery">
+    <img src="images/portfolio-proofs/hotel-le-kremlin.webp" alt="Hôtel le Kremlin">
+    <img src="images/portfolio-proofs/congress-hotel.webp" alt="Congress Hotel">
+    <img src="images/portfolio-proofs/iforpa.webp" alt="IFORPA">
+   </div>
+   <p>Le Kremlin <b>/</b> Congress Hotel <b>/</b> IFORPA</p>
+  </div>
+  <div class="frame skills" hidden>
+   <h2>Mes <span>outils.</span></h2>
+   <div class="orbit"><strong>FL<span>.</span></strong>
+   <i>Flutter</i><i>Dart</i><i>React</i><i>NestJS</i><i>TypeScript</i><i>MySQL</i><i>GitHub</i><i>Figma</i><i>Adobe</i></div>
+  </div>
+  <div class="frame finish" hidden>
+   <h2>Vous avez une idée ?<br><span>Donnons-lui vie.</span></h2>
+   <div><a class="button button-primary" href="#contact">Discutons de votre projet ↗</a>
+   <button class="button button-outline" type="button" id="cv" data-print>Imprimer mon CV</button></div>
+  </div>
+  <div class="storybar bottom"><span id="cue">↓ DÉFILER</span><a href="#projets">Voir mes réalisations ↗</a></div>
+  <div id="track"></div>
+ </div>
+</section>
     <section class="section section-light" id="apropos">
       <div class="wrap about-layout">
         <div>
@@ -167,7 +241,7 @@
         <div><p class="section-overline">05 / MON PARCOURS</p><h2>Apprendre. <span class="accent-word">Appliquer.</span> Progresser.</h2><p class="journey-lead">Une progression construite entre formation académique, stages techniques, missions indépendantes et responsabilités opérationnelles.</p>
           <div class="skill-cloud"><span>React</span><span>Vite</span><span>NestJS</span><span>TypeScript</span><span>MySQL</span><span>Flutter / Dart</span><span>Git / GitHub</span><span>Communication digitale</span><span>Montage vidéo</span></div>
         </div>
-        <div class="timeline">
+        <button class="button button-primary" type="button" data-print>Imprimer mon CV</button><div class="timeline">
           <div class="timeline-item"><time>2026 — présent</time><h3>AfriGreen24 / GreenIN24</h3><p>Web and Operational Manager · unique emploi à temps plein en 2026.</p></div>
           <div class="timeline-item"><time>2025</time><h3>Communication digitale indépendante</h3><p>Missions pour l’hôtellerie, la formation et des acteurs de services.</p></div>
           <div class="timeline-item"><time>2024</time><h3>Licence professionnelle en Gestion des systèmes d’information</h3><p>Diplôme obtenu en 2024. Stage professionnel en systèmes et réseaux au ministère de la Communication du Cameroun.</p></div>
@@ -207,5 +281,70 @@
       <a id="proof-dialog-original" class="proof-dialog-link" href="#" target="_blank" rel="noopener noreferrer">Ouvrir l’image en taille réelle</a>
     </div>
   </dialog>
+<script>
+(()=>{
+ const story=document.querySelector('#story'), find=s=>story.querySelector(s);
+ const frames=[...story.querySelectorAll('.frame')], names=story.querySelectorAll('h1 span');
+ const [first,second]=story.querySelectorAll('.lid img');
+ const [left,phone,right]=story.querySelectorAll('.gallery img'), tools=story.querySelectorAll('.orbit i');
+ const clamp=x=>Math.min(1,Math.max(0,x)), move=(el,value)=>el.style.transform=value;
+ const motion=matchMedia('(prefers-reduced-motion: no-preference) and (min-height:511px)');
+ let start,range,radius,last,previous=-1,queued=false;
+ function draw(){
+  queued=false;
+  const p=motion.matches?clamp((scrollY-start)/range):0;
+  const t=p*4.35, index=Math.min(4,Math.floor(t+.5));
+  if(last===p)return;
+  last=p;
+  frames.forEach((el,i)=>{
+   const distance=Math.abs(t-i);
+   el.hidden=distance>=.62;
+   if(el.hidden)return;
+   el.style.opacity=clamp((.62-distance)/.24);
+   const x=clamp(t-i+.5);
+   if(i===0){
+    names.forEach((n,j)=>move(n,'translateX('+((j?1:-1)*t*47)+'%)'));
+    move(find('#portrait'),'scale('+(1+t*.4)+')');
+    find('#portrait').style.filter='grayscale('+clamp(1-t*3)+')';
+   }else if(i===1){
+    move(find('.lid'),'rotateX('+(-78*(1-clamp(x*2.6)))+'deg)');
+    move(find('.laptop'),'rotateY('+(-52*clamp((x-.82)*5.5))+'deg) scale('+(1+.28*x)+')');
+    find('code').style.clipPath='inset(0 0 '+(100-clamp(x*2.7)*100)+'% 0)';
+    first.style.opacity=clamp((x-.31)*9);
+    second.style.opacity=clamp((x-.61)*8);
+   }else if(i===2){
+    move(phone,'rotateY('+(54-92*x)+'deg)');
+    [left,right].forEach((img,j)=>{
+     const side=j?1:-1;
+     move(img,'translateX('+side*clamp((x-.03-j*.18)*3)*72+'%) rotate('+side*8+'deg)');
+    });
+   }else if(i===3){
+    tools.forEach((tool,j)=>{
+     const angle=360*j/tools.length+95*x;
+     move(tool,'translate(-50%,-50%) rotate('+angle+'deg) translateX('+radius*clamp((1-x)*5)+'px) rotate('+-angle+'deg)');
+    });
+   }
+  });
+  if(previous!==index){previous=index;find('#chapter').textContent='0'+(index+1)+' / 05';}
+  move(find('#track'),'scaleX('+p+')');
+ }
+ function measure(){
+  const nav=document.querySelector('.site-header').offsetHeight;
+  story.style.setProperty('--nav',nav+'px');
+  story.classList.toggle('play',motion.matches);
+  last=null;
+  radius=Math.min(innerWidth*.67,story.offsetHeight/4.8*.45)/2;
+  start=story.getBoundingClientRect().top+scrollY-nav;
+  range=Math.max(1,story.offsetHeight-find('.stage').offsetHeight);
+  draw();
+ }
+ addEventListener('scroll',()=>{if(!queued&&motion.matches){queued=true;requestAnimationFrame(draw)}},{passive:true});
+ addEventListener('resize',measure);
+ motion.addEventListener('change',measure);
+ document.querySelectorAll('[data-print]').forEach(button=>button.onclick=()=>{document.body.classList.add('cv');window.print()});
+ addEventListener('afterprint',()=>document.body.classList.remove('cv'));
+ measure();
+})();
+</script>
 </body>
 </html>
